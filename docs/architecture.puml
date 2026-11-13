@@ -1,0 +1,47 @@
+@startuml
+title Smart Library - tizim arxitekturasi
+skinparam componentStyle rectangle
+
+actor "Talaba / O'qituvchi" as User
+actor "Administrator" as Admin
+
+package "Frontend (React + TypeScript)" {
+  [Katalog va qidiruv] as UICatalog
+  [Mening kitoblarim] as UILoans
+  [Tavsiyalar] as UIRec
+  [Admin panel] as UIAdmin
+}
+
+package "Backend (Node.js + Express, Google Cloud Run)" {
+  [Auth moduli] as Auth
+  [Kitoblar moduli] as Books
+  [Ijara moduli] as Loans
+  [Baholar moduli] as Ratings
+  [Tavsiya moduli] as Rec
+  [Statistika moduli] as Stats
+}
+
+database "PostgreSQL (Cloud SQL)" as DB
+cloud "Cloud Storage (PDF kitoblar)" as Storage
+
+User --> UICatalog
+User --> UILoans
+User --> UIRec
+Admin --> UIAdmin
+
+UICatalog --> Books : REST API
+UILoans --> Loans : REST API
+UIRec --> Rec : REST API
+UIAdmin --> Stats : REST API
+UIAdmin --> Books : REST API
+UICatalog --> Auth : login
+UICatalog --> Ratings : baho
+
+Auth --> DB
+Books --> DB
+Loans --> DB
+Ratings --> DB
+Rec --> DB
+Stats --> DB
+Books --> Storage : PDF fayllar
+@enduml
