@@ -1,4 +1,4 @@
-﻿-- Smart Library: ma'lumotlar bazasi sxemasi (PostgreSQL)
+-- Smart Library: ma'lumotlar bazasi sxemasi (PostgreSQL)
 
 CREATE TABLE users (
     id            SERIAL PRIMARY KEY,
